@@ -2,6 +2,7 @@ import { Inter, Noto_Serif, Public_Sans } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import Script from "next/script";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -53,6 +54,19 @@ export const metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${notoSerif.variable} ${publicSans.variable}`}>
+      <head>
+       <Script
+        src="https://www.googletagmanager.com/gtm.js?id=AW-17805468311"
+        strategy="afterInteractive"
+      />
+      <Script id="bookings-google-tag" strategy="afterInteractive">
+        {`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        `}
+      </Script>
+      </head>
       <body>
         <Header />
         {children}

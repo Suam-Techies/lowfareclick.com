@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import Script from "next/script";
 import {
   ArrowRight,
   BadgeCheck,
@@ -86,6 +87,17 @@ export const metadata = {
 export default function BookingsPage() {
   return (
     <main className="page-shell bookings-page">
+      <Script
+        src="https://www.googletagmanager.com/gtm.js?id=AW-17805468311"
+        strategy="afterInteractive"
+      />
+      <Script id="bookings-google-tag" strategy="afterInteractive">
+        {`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        `}
+      </Script>
 
       <section className="hero-section bookings-hero">
         <div className="container booking-hero-top-call">
@@ -95,7 +107,6 @@ export default function BookingsPage() {
               Call Now
               <span className="booking-call-number">+1 855 687 7163</span>
             </a>
-             
           </div>
         </div>
 
