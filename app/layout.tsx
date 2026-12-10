@@ -66,6 +66,49 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           gtag('js', new Date());
         `}
       </Script>
+      <Script id="click-to-call-conversion" strategy="afterInteractive">
+        {`
+          window.gtag_report_conversion = function(url) {
+            var callback = function () {
+              if (typeof(url) != 'undefined') {
+                window.location = url;
+              }
+            };
+
+            gtag('event', 'conversion', {
+              'send_to': 'AW-17805468311/MW-TCKrtvMkdEJfFp6pC',
+              'value': 1.0,
+              'currency': 'USD',
+            });
+
+            gtag('event', 'conversion', {
+              'send_to': 'AW-17805468311/crT2CLylw8kdEJfFp6pC',
+              'event_callback': callback
+            });
+
+            return false;
+          };
+
+          document.addEventListener('click', function(event) {
+            var target = event.target;
+            var link = target && target.closest
+              ? target.closest('a[href^="tel:"]')
+              : null;
+
+            if (link) {
+              event.preventDefault();
+              window.gtag_report_conversion(link.href);
+            }
+          });
+        `}
+      </Script>
+      <Script id="phone-conversion-config" strategy="afterInteractive">
+        {`
+          gtag('config', 'AW-17805468311/sKHCCMW3vskdEJfFp6pC', {
+            'phone_conversion_number': '+1 855 687 7163'
+          });
+        `}
+      </Script>
       </head>
       <body>
         <Header />
